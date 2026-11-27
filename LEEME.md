@@ -21,7 +21,7 @@ Trabajo **individual**. Todo corre en la nube con GitHub Codespaces: **no necesi
 
 Si algo falla en este paso, avisa a la docente **antes** del laboratorio.
 
-> Si el escritorio no aparece: en una terminal ejecuta `bash /opt/escritorio.sh` y vuelve a abrir el puerto 6080.
+> Si el escritorio no aparece: en una terminal ejecuta `bash .devcontainer/escritorio.sh` y vuelve a abrir el puerto 6080.
 
 ---
 
