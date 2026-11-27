@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>lab1_deepracer</name>
+  <version>1.0.0</version>
+  <description>Lab 1: ROS 2 y percepcion con el AWS DeepRacer simulado</description>
+  <maintainer email="noreply@example.com">Labs PUCP</maintainer>
+  <license>Apache-2.0</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

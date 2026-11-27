@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!-- Arena del Lab 2: centro libre para goal-to-goal; objetos de colores junto a las paredes (sirven de referencia en las fotos) -->
+<sdf version="1.6">
+  <world name="arena_lab2">
+    <!-- Luz y piso definidos aqui mismo (sin depender de model://sun ni model://ground_plane) -->
+    <light type="directional" name="sol">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="piso">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <physics type="ode">
+      <real_time_update_rate>1000</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+    </physics>
+
+    <!-- Paredes -->
+    <model name="pared_norte"><static>true</static><pose>0 3 0.15 0 0 0</pose>
+      <link name="l"><collision name="c"><geometry><box><size>6.2 0.1 0.3</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.2 0.1 0.3</size></box></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual></link></model>
+    <model name="pared_sur"><static>true</static><pose>0 -3 0.15 0 0 0</pose>
+      <link name="l"><collision name="c"><geometry><box><size>6.2 0.1 0.3</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.2 0.1 0.3</size></box></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual></link></model>
+    <model name="pared_este"><static>true</static><pose>3 0 0.15 0 0 1.5708</pose>
+      <link name="l"><collision name="c"><geometry><box><size>6.2 0.1 0.3</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.2 0.1 0.3</size></box></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual></link></model>
+    <model name="pared_oeste"><static>true</static><pose>-3 0 0.15 0 0 1.5708</pose>
+      <link name="l"><collision name="c"><geometry><box><size>6.2 0.1 0.3</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.2 0.1 0.3</size></box></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual></link></model>
+
+    <!-- Caja roja frente al carro, junto a la pared -->
+    <model name="caja_roja"><static>true</static><pose>2.4 0 0.15 0 0 0</pose>
+      <link name="l"><collision name="c"><geometry><box><size>0.3 0.3 0.3</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.3 0.3 0.3</size></box></geometry>
+          <material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual></link></model>
+
+    <!-- Cilindro verde y caja azul para tareas de vision por color -->
+    <model name="cilindro_verde"><static>true</static><pose>-2.4 1.2 0.2 0 0 0</pose>
+      <link name="l"><collision name="c"><geometry><cylinder><radius>0.15</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.15</radius><length>0.4</length></cylinder></geometry>
+          <material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual></link></model>
+    <model name="caja_azul"><static>true</static><pose>0 -2.4 0.15 0 0 0</pose>
+      <link name="l"><collision name="c"><geometry><box><size>0.3 0.3 0.3</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.3 0.3 0.3</size></box></geometry>
+          <material><ambient>0.1 0.2 0.9 1</ambient><diffuse>0.1 0.2 0.9 1</diffuse></material></visual></link></model>
+  </world>
+</sdf>

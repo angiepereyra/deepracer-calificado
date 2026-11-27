@@ -1,0 +1,33 @@
+{
+  // Entorno del laboratorio: ROS 2 Foxy + Gazebo 11 + DeepRacer con escritorio en el navegador.
+  "name": "DeepRacer ROS 2 (laboratorio)",
+  "image": "ghcr.io/angiepereyra/deepracer-sim:latest",
+
+  "hostRequirements": { "cpus": 4, "memory": "8gb" },
+  "remoteUser": "root",
+
+  "containerEnv": {
+    "DISPLAY": ":1",
+    "LAB_WS": "${containerWorkspaceFolder}",
+    "LAB_DATOS": "${containerWorkspaceFolder}/datos",
+    "LAB_MODELOS": "${containerWorkspaceFolder}/modelos"
+  },
+
+  // Al crear el Codespace: compilar los paquetes del alumno
+  "postCreateCommand": "bash -lc 'source /opt/ros/foxy/setup.bash && cd ${containerWorkspaceFolder} && colcon build --symlink-install'",
+  // Cada vez que arranca: levantar el escritorio web
+  "postStartCommand": "bash /opt/escritorio.sh",
+
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": { "label": "Escritorio (Gazebo)", "onAutoForward": "openBrowser" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": { "terminal.integrated.defaultProfile.linux": "bash" }
+    },
+    "codespaces": { "openFiles": ["LEEME.md"] }
+  }
+}
