@@ -1,0 +1,29 @@
+# Construye la imagen del laboratorio y la publica en GitHub Container Registry.
+# Se ejecuta a mano (pestana Actions -> "Construir imagen" -> Run workflow) o al cambiar docker/.
+name: Construir imagen
+on:
+  workflow_dispatch:
+  push:
+    paths: ['docker/**']
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  imagen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: nombre
+        run: echo "owner=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: docker
+          push: true
+          tags: ghcr.io/${{ steps.nombre.outputs.owner }}/deepracer-sim:latest
