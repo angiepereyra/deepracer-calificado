@@ -11,6 +11,7 @@ Trabajo **individual**. Todo corre en la nube con GitHub Codespaces: **no necesi
    - Owner: tu usuario. Nombre: `deepracer-calificado`. Visibilidad: **Private**.
 3. En **tu** repositorio nuevo: botón verde **Code → Codespaces → Create codespace on main**.
 4. La primera vez tarda unos minutos (descarga el entorno y compila). Cuando termine, en la parte de abajo abre la pestaña **PORTS**, busca el puerto **6080 (Escritorio (Gazebo))** y haz clic en el ícono del globo 🌐. Se abre un escritorio Linux en otra pestaña.
+   Si VS Code pregunta **¿Confía en los autores de los archivos?**, elige **Confiar en la carpeta y continuar** (si no, la terminal no abre).
 5. En la terminal de VS Code (abajo) lanza la simulación:
    ```bash
    ros2 launch deepracer_lab simulacion.launch.py mundo:=arena_lab2
