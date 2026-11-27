@@ -16,7 +16,7 @@
   // Al crear el Codespace: compilar los paquetes del alumno
   "postCreateCommand": "bash -lc 'source /opt/ros/foxy/setup.bash && cd ${containerWorkspaceFolder} && colcon build --symlink-install'",
   // Cada vez que arranca: levantar el escritorio web
-  "postStartCommand": "bash /opt/escritorio.sh",
+  "postStartCommand": "bash .devcontainer/escritorio.sh",
 
   "forwardPorts": [6080],
   "portsAttributes": {
