@@ -4,7 +4,7 @@
 # Es seguro llamarlo varias veces: si ya esta corriendo, no hace nada.
 if pgrep -x Xtigervnc > /dev/null; then exit 0; fi
 mkdir -p /tmp/escritorio
-Xtigervnc :1 -geometry 1600x900 -depth 24 -SecurityTypes None -localhost yes \
+Xtigervnc :1 -geometry 1600x900 -depth 24 -SecurityTypes None -localhost \
   > /tmp/escritorio/vnc.log 2>&1 &
 sleep 2
 DISPLAY=:1 fluxbox > /tmp/escritorio/fluxbox.log 2>&1 &

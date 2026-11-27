@@ -46,15 +46,14 @@ PLUGIN_ACKERMANN = """
     <rear_right_joint>right_rear_wheel_joint</rear_right_joint>
     <left_steering_joint>left_steering_hinge_joint</left_steering_joint>
     <right_steering_joint>right_steering_hinge_joint</right_steering_joint>
-    <max_steer>0.523599</max_steer>
+    <max_steer>0.35</max_steer>
     <max_speed>4.0</max_speed>
     <left_steering_pid_gain>0.5 0 0.005</left_steering_pid_gain>
     <left_steering_i_range>0 0</left_steering_i_range>
     <right_steering_pid_gain>0.5 0 0.005</right_steering_pid_gain>
     <right_steering_i_range>0 0</right_steering_i_range>
-    <!-- Solo P (sin integral): con la I el carro "se arrastraba" solo con /cmd_vel en 0 -->
-    <linear_velocity_pid_gain>0.05 0 0</linear_velocity_pid_gain>
-    <linear_velocity_i_range>0 0</linear_velocity_i_range>
+    <linear_velocity_pid_gain>0.05 0.02 0</linear_velocity_pid_gain>
+    <linear_velocity_i_range>-0.05 0.05</linear_velocity_i_range>
     <publish_odom>true</publish_odom>
     <publish_odom_tf>true</publish_odom_tf>
     <publish_wheel_tf>false</publish_wheel_tf>
@@ -78,9 +77,9 @@ PLUGINS_A_QUITAR = ('libgazebo_ros_deepracer_drive.so', 'libgazebo_ros2_control.
 
 # Contacto de las ruedas con el piso. El modelo de AWS trae mu=0.5 y kd=1:
 # poca friccion y un contacto que "tiembla", y el carro quieto se desliza
-# de a poco. Subimos la friccion y el amortiguamiento del contacto.
+# de a poco. Probado: subir la friccion hace que se trabe al girar; se deja igual.
 RUEDAS = ('left_front_wheel', 'right_front_wheel', 'left_rear_wheel', 'right_rear_wheel')
-CONTACTO_RUEDAS = {'mu1': '1.0', 'mu2': '1.0', 'kd': '10.0', 'minDepth': '0.001'}
+CONTACTO_RUEDAS = {}
 
 
 def _ajustar_contacto_ruedas(raiz):

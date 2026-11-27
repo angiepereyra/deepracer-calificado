@@ -16,8 +16,8 @@ Contenido:
 import math
 
 L_EJES = 0.164        # distancia entre ejes del DeepRacer (m)
-GIRO_MAXIMO = 0.52    # limite de la direccion (rad, ~30 grados)
-RADIO_MINIMO = L_EJES / math.tan(GIRO_MAXIMO)   # radio de giro mas cerrado (~0.29 m)
+GIRO_MAXIMO = 0.35    # limite de la direccion (rad, ~20 grados; con mas, el carro simulado se traba al girar)
+RADIO_MINIMO = L_EJES / math.tan(GIRO_MAXIMO)   # radio de giro mas cerrado (~0.45 m)
 
 
 def normalizar(angulo):
